@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Banestes DTVM - Resumo</title>
+    <style>
+        :root {
+            --banestes-blue: #003366;    /* Azul principal do site Banestes */
+            --banestes-green: #00a859;   /* Verde para botões e destaques */
+            --banestes-green-hover: #008f4b; /* Verde mais escuro para interação */
+            --text-light: #ffffff;       /* Cor do texto principal */
+            --background-light: #ffffff; /* Fundo branco para o card */
+            --text-dark: #333333;       /* Texto escuro dentro do card */
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--banestes-blue);
+            color: var(--text-light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 15px; /* Adiciona um respiro nas laterais */
+            box-sizing: border-box;
+        }
+
+        .container {
+            background-color: var(--background-light);
+            color: var(--text-dark);
+            padding: 30px 25px; /* Padding ajustado para mobile */
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h1 {
+            color: var(--banestes-blue);
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 1.5rem; /* Tamanho de fonte responsivo */
+        }
+        
+        #text-to-copy {
+            text-align: left;
+            margin-bottom: 30px;
+        }
+
+        p {
+            font-size: 1rem; /* Tamanho de fonte responsivo */
+            line-height: 1.6;
+            margin: 15px 0;
+        }
+
+        .copy-button {
+            background-color: var(--banestes-green);
+            color: var(--text-light);
+            border: none;
+            padding: 15px 30px; /* Botão maior para facilitar o toque */
+            font-size: 1.1rem; /* Fonte maior no botão */
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+            font-weight: bold;
+            width: 100%; /* Ocupa a largura total do container */
+            box-sizing: border-box; /* Garante que o padding não estoure o layout */
+        }
+
+        /* Efeito de toque no botão */
+        .copy-button:active {
+            transform: scale(0.98);
+            background-color: var(--banestes-green-hover);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Banestes DTVM</h1>
+        <div id="text-to-copy">
+            <p><strong>Banestes Distribuidora de Títulos e Valores Mobiliários (DTVM).</strong></p>
+            <p>A Banestes DTVM presta serviços de administração fiduciária e gestão de fundos de investimento distribuídos pelo Banestes S.A. e gestão de Fundo de Investimento Imobiliário.</p>
+            <p>Com rentabilidade diária e livre carência. Resgate a qualquer momento, com rentabilidade.</p>
+        </div>
+        <button id="copyButton" class="copy-button" onclick="copyText()">Copiar Resumo</button>
+    </div>
+
+    <script>
+        function copyText() {
+            // Seleciona o elemento que contém o texto
+            const textToCopyContainer = document.getElementById('text-to-copy');
+            // Extrai o texto de forma limpa
+            const text = textToCopyContainer.innerText || textToCopyContainer.textContent;
+            
+            // Botão para feedback visual
+            const copyButton = document.getElementById('copyButton');
+
+            // Usa a API Clipboard (moderna e segura, ideal para mobile)
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(function() {
+                    // Sucesso na cópia
+                    copyButton.textContent = 'Copiado!';
+                    // Volta ao texto original após 2 segundos
+                    setTimeout(() => {
+                        copyButton.textContent = 'Copiar Resumo';
+                    }, 2000);
+                }).catch(err => {
+                    // Erro na cópia
+                    copyButton.textContent = 'Erro ao Copiar';
+                    console.error('Falha ao copiar o texto: ', err);
+                    setTimeout(() => {
+                        copyButton.textContent = 'Copiar Resumo';
+                    }, 2000);
+                });
+            } else {
+                // Fallback para navegadores sem suporte (raro hoje em dia)
+                alert('Seu navegador não suporta a função de cópia.');
+            }
+        }
+    </script>
+
+</body>
+</html>
